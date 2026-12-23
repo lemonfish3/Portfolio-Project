@@ -96,7 +96,7 @@ export const projects: Project[] = [
     role: 'I designed and developed the rhythm gameplay scene, including the core music mechanics and timing system. I also built a reusable music manager that handles transitions and synchronization across scenes.',
     image: cave,
     imageAlt: 'Title screen of Cave of Songs: glowing music notes on a dark, mossy cave floor.',
-    link: { label: 'View on itch.io', url: 'https://muuum.itch.io/cave-of-songs' },
+    link: { label: 'Play on itch.io', url: 'https://muuum.itch.io/cave-of-songs-web' },
   },
   {
     id: 'convalescence',
