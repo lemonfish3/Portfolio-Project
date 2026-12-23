@@ -15,7 +15,7 @@ export default function Home() {
           <div className="intro">
             <h1>Hi, I’m Joy Yang. I make games and software.</h1>
             <p>
-              I’m a third-year Game Design and Software Engineering student at the University of
+              I’m a fourth-year Game Design and Software Engineering student at the University of
               California, Irvine. I love building interactive and meaningful digital experiences, and
               I enjoy the energy of game jams and hackathons where ideas quickly turn into real projects.
             </p>
