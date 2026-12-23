@@ -6,6 +6,7 @@
 - **React** – UI library for building the interactive interface.
 - **Vite** – Fast build tool and development server.
 - **Tailwind CSS** – Utility-first CSS framework for styling.
+- **React Router** – Separate landing, games and software pages.
 - **Fetch API** – Native browser API for making HTTP requests to the backend.
 
 ### Backend
@@ -27,3 +28,6 @@
 - **Git & GitHub** – Version control and repository hosting.
 - **npm** – Package manager for installing dependencies.
 
+## Adding a project
+
+Add an entry to `portfolio/client/src/data.ts`. `discipline` picks the page (`games` or `software`), and `types` sets which filters show it (`class`, `hackathon`, `jam`, `personal`). Change `highlightIds` in the same file to choose the projects on the landing page.

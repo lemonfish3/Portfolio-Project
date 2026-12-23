@@ -1,64 +1,79 @@
-import Card from '../components/card'
-import game1 from '../images/game1.png';
-import game2 from '../images/game2.png';
-import game3 from '../images/game3.gif';
-import project1 from '../images/project1.png';
-import project2 from '../images/project2.gif';
-import project3 from '../images/project3.png';
+import { NavLink, useSearchParams } from 'react-router-dom';
+import ProjectMedia from '../components/project-media';
+import { formatDate, projects, projectTypes, type Discipline, type ProjectType } from '../data';
 
+const headings: Record<Discipline, string> = {
+  games: 'Games',
+  software: 'Software projects',
+};
 
-function Projects() {
-    return (
-        <div className="min-h-screen">
-            <h1 className="mt-8 pt-8 text-4xl font-bold mb-8">Game Projects</h1>
-            <div className=" grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 p-8 auto-rows-fr">
-                <Card
-                    title="Convalescence"
-                    description="Convalescence is a 2D, action-RPG video game for PC developed in Unity. In this game,I led the game system design, defining and structuring the core gameplay mechanics to ensure a cohesive player experience. I implemented the character-switching system and designed the abilities and power-up mechanics to support strategic combat variety.               "
+export default function Projects({ discipline }: { discipline: Discipline }) {
+  const [params, setParams] = useSearchParams();
 
-                    imageUrl={game1}
-                    url="https://muuum.itch.io/convalescence"
-                />
-                <Card
-                    title="Cave of Songs"
-                    description="Cave of Songs is a rhythm game made in Unity. I designed and developed the rhythm gameplay scene, implementing the core interactive music mechanics and player timing systems. I also built a reusable music management system to handle audio transitions, synchronization, and scalable integration across different scenes."
-                    imageUrl={game2}
-                    url="https://muuum.itch.io/cave-of-songs"
-                />
+  const all = projects
+    .filter((p) => p.discipline === discipline)
+    .sort((a, b) => b.date.localeCompare(a.date));
+  const types = (Object.keys(projectTypes) as ProjectType[]).filter((t) => all.some((p) => p.types.includes(t)));
+  const active = types.find((t) => t === params.get('type'));
+  const shown = active ? all.filter((p) => p.types.includes(active)) : all;
 
-                <Card
-                    title="The Brew Beneath"
-                    description="This project is a 2D simulation game designed to provide an interactive coffee shop management experience. In this project, I implemented UI components and core gameplay systems using Unity and C#, focusing on user interaction, system integration, and iterative testing within a collaborative team environment."
-                    imageUrl={game3}
-                    url="https://kyingie.itch.io/the-brew-beneath"
-                />
+  const filters: { type?: ProjectType; label: string; count: number }[] = [
+    { label: 'All', count: all.length },
+    ...types.map((type) => ({
+      type,
+      label: projectTypes[type],
+      count: all.filter((p) => p.types.includes(type)).length,
+    })),
+  ];
+
+  return (
+    <div className={`projects ${discipline}`}>
+      <title>{`${headings[discipline]} | Joy Yang`}</title>
+      <div className="projects-top">
+        <div className="wrap">
+          <h1>{headings[discipline]}</h1>
+          <div className="controls">
+            <nav className="switch" aria-label="Project area">
+              <NavLink to="/games">Games</NavLink>
+              <NavLink to="/software">Software</NavLink>
+            </nav>
+            <div className="filters" role="group" aria-label="Filter by type">
+              {filters.map(({ type, label, count }) => (
+                <button
+                  key={label}
+                  type="button"
+                  aria-pressed={active === type}
+                  onClick={() => setParams(type ? { type } : {}, { replace: true, preventScrollReset: true })}
+                >
+                  {label} <span>{count}</span>
+                </button>
+              ))}
             </div>
-            <h1 className="mt-6 text-4xl font-bold mb-8">Web Projects</h1>
-            <div className=" grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 p-8 auto-rows-fr">
-                <Card
-                    title="Cloudy"
-                    description="Cloudy is a web platform designed to help college students find flexible, low-pressure study spaces. In this project, I designed and implemented the frontend UI/UX using Vite and React, focusing on creating a relaxing experience that encourages focus, flexibility, and a sense of community."
-                    imageUrl={project1}
-                    url="https://github.com/lemonfish3/CloudyApp"
-                />
-
-                <Card
-                    title="Spotify Data Visualization"
-                    description="This project is a web application designed to help users explore and analyze artist data through the Spotify Web API. In this project, I built a scalable frontend using JavaScript and TypeScript, focusing on efficient asynchronous data handling, performance optimization, and clear data presentation."
-                    imageUrl={project2}
-                    url=""
-                />
-
-                <Card
-                    title="Sleep Tracker"
-                    description="This web application is designed to help users record and monitor their sleep patterns. In this project, I developed the frontend interface using the Ionic framework, focusing on structured data input, intuitive form design, and a user-friendly experience for consistent daily tracking."
-                    imageUrl={project3}
-                    url=""
-                />
-                
-            </div>
+          </div>
+          <p className="sr-only" role="status">{`${shown.length} of ${all.length} projects shown`}</p>
         </div>
-    );
+      </div>
+      <ul className="wrap project-list">
+        {shown.map((project) => (
+          <li key={project.id}>
+            <div className={`media ${project.id}`}><ProjectMedia project={project} /></div>
+            <div className="details">
+              <h2>{project.title}</h2>
+              <p className="meta">
+                {[formatDate(project.date), ...project.types.map((t) => projectTypes[t])].join(', ')}
+              </p>
+              <p>{project.summary}</p>
+              <p>{project.role}</p>
+              <p className="tools">Built with {project.tools.join(', ')}</p>
+              {project.link && (
+                <a className="button" href={project.link.url} target="_blank" rel="noopener noreferrer">
+                  {project.link.label}
+                </a>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
 }
-
-export default Projects

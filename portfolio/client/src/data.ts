@@ -1,0 +1,134 @@
+import brew from './images/brew-beneath.webp';
+import brewVideo from './images/brew-beneath.mp4';
+import cave from './images/cave-of-songs.webp';
+import cloudy from './images/cloudy.webp';
+import convalescence from './images/convalescence.webp';
+import sleep from './images/sleep-tracker.webp';
+import spotify from './images/spotify.webp';
+import spotifyVideo from './images/spotify.mp4';
+
+export type Discipline = 'games' | 'software';
+
+/** Filter labels. A filter button appears on a page once a project there uses it. */
+export const projectTypes = {
+  class: 'Class project',
+  hackathon: 'Hackathon',
+  jam: 'Game jam',
+  personal: 'Personal project',
+} as const;
+
+export type ProjectType = keyof typeof projectTypes;
+
+export interface Project {
+  id: string;
+  title: string;
+  discipline: Discipline;
+  /** Leave empty to list the project under "All" only. */
+  types: ProjectType[];
+  /** YYYY-MM, used for the label and for sorting newest first. */
+  date: string;
+  tools: string[];
+  summary: string;
+  role: string;
+  image: string;
+  imageAlt: string;
+  /** Optional short gameplay or demo clip. */
+  video?: string;
+  link?: { label: string; url: string };
+}
+
+export const projects: Project[] = [
+  {
+    id: 'the-brew-beneath',
+    title: 'The Brew Beneath',
+    discipline: 'games',
+    types: ['class'],
+    date: '2026-03',
+    tools: ['Unity', 'C#'],
+    summary: 'A 2D simulation game about running a coffee shop, made with a team as a UCI capstone project.',
+    role: 'I implemented UI components and core gameplay systems, focusing on user interaction, system integration and iterative testing with the team.',
+    image: brew,
+    imageAlt: 'Title screen of The Brew Beneath: a red-haired barista resting at the counter of a coffee shop.',
+    video: brewVideo,
+    link: { label: 'Play on itch.io', url: 'https://kyingie.itch.io/the-brew-beneath' },
+  },
+  {
+    id: 'cave-of-songs',
+    title: 'Cave of Songs',
+    discipline: 'games',
+    types: [],
+    date: '2025-10',
+    tools: ['Unity'],
+    summary: 'A rhythm game set in a cave full of music.',
+    role: 'I designed and developed the rhythm gameplay scene, including the core music mechanics and player timing. I also built a reusable music management system that handles transitions and synchronization across scenes.',
+    image: cave,
+    imageAlt: 'Title screen of Cave of Songs: glowing music notes on a dark, mossy cave floor.',
+    link: { label: 'View on itch.io', url: 'https://muuum.itch.io/cave-of-songs' },
+  },
+  {
+    id: 'convalescence',
+    title: 'Convalescence',
+    discipline: 'games',
+    types: [],
+    date: '2025-04',
+    tools: ['Unity'],
+    summary: 'A 2D action RPG for PC.',
+    role: 'I led the game system design, defining and structuring the core mechanics. I implemented character switching and designed the abilities and power-ups that give combat its strategic variety.',
+    image: convalescence,
+    imageAlt: 'Title screen of Convalescence: a pixel-art beach under a bright sky.',
+    link: { label: 'View on itch.io', url: 'https://muuum.itch.io/convalescence' },
+  },
+  {
+    id: 'cloudy',
+    title: 'Cloudy',
+    discipline: 'software',
+    types: [],
+    date: '2026-03',
+    tools: ['React', 'Vite'],
+    summary: 'A web platform that helps college students find flexible, low-pressure study spaces.',
+    role: 'I designed and implemented the frontend, aiming for a relaxing experience that encourages focus, flexibility and a sense of community.',
+    image: cloudy,
+    imageAlt: 'The Cloudy study lobby, with a search bar and cards for study rooms students can join.',
+    link: { label: 'View code on GitHub', url: 'https://github.com/lemonfish3/CloudyApp' },
+  },
+  {
+    id: 'sleep-tracker',
+    title: 'Sleep Tracker',
+    discipline: 'software',
+    types: ['class'],
+    date: '2025-11',
+    tools: ['Ionic'],
+    summary: 'An app for recording and monitoring sleep patterns.',
+    role: 'I developed the interface, focusing on structured data input, intuitive forms and an experience people can keep up every day.',
+    image: sleep,
+    imageAlt: 'Two Sleep Tracker screens: a form for logging sleep, and a list of past logs.',
+  },
+  {
+    id: 'spotify-data-visualization',
+    title: 'Spotify Data Visualization',
+    discipline: 'software',
+    types: ['class'],
+    date: '2025-10',
+    tools: ['TypeScript', 'JavaScript', 'Spotify Web API'],
+    summary: 'A web app for exploring and analyzing artist data from Spotify.',
+    role: 'I built the frontend, focusing on efficient asynchronous data handling, performance and clear presentation of the data.',
+    image: spotify,
+    imageAlt: 'An artist page showing popularity, albums and a table of top tracks.',
+    video: spotifyVideo,
+  },
+];
+
+/** The projects shown on the landing page, in order. */
+export const highlightIds = ['the-brew-beneath', 'cloudy'];
+
+export const contact = {
+  email: 'muqingyang2018@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/joy-yang-a73894294/',
+  github: 'https://github.com/lemonfish3',
+  resume: 'https://drive.google.com/file/d/1bvOAyi3Fo8fAZb8BteA5iqtHfRbIxN34/view?usp=sharing',
+};
+
+export function formatDate(date: string) {
+  const [year, month] = date.split('-').map(Number);
+  return new Date(year, month - 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+}

@@ -1,26 +1,58 @@
-import CarouselComponent from '../components/carousel';
+import { Link } from 'react-router-dom';
+import Landscape from '../components/landscape';
+import { contact, formatDate, highlightIds, projects } from '../data';
+import photo from '../images/joy.webp';
 
-function Home() {
-    return (
-        <div className="flex flex-col md:flex-row items-center justify-center min-h-screen gap-8">
-            <div className="w-full md:w-1/2 h-full flex flex-col items-center md:items-start space-y-4">
-                <h1 className="text-3xl md:text-4xl font-bold text-center md:text-left">
-                    Hello, I'm Joy Yang!
-                </h1>
-                <h2 className="text-xl text-gray-600 text-center md:text-left">
-                    Game Design and Software Engineering @UCI
-                </h2>
-                <a href="#projects">
-                    <button className="bg-blue-100 text-black px-4 py-2 rounded hover:bg-blue-200 transform transition-transform duration-300 hover:-translate-y-1">
-                        My Projects
-                    </button>
-                </a>
+const highlights = highlightIds.flatMap((id) => projects.filter((p) => p.id === id));
+
+export default function Home() {
+  return (
+    <>
+      <title>Joy Yang | Games and software</title>
+      <section className="hero">
+        <Landscape />
+        <div className="wrap hero-grid">
+          <div className="intro">
+            <h1>Hi, I’m Joy Yang. I make games and software.</h1>
+            <p>
+              I’m a third-year Game Design and Software Engineering student at the University of
+              California, Irvine. I love building interactive and meaningful digital experiences, and
+              I enjoy the energy of game jams and hackathons where ideas quickly turn into real projects.
+            </p>
+            <div className="actions">
+              <Link className="button" to="/games">See my games</Link>
+              <Link className="button" to="/software">See my software</Link>
+              <a className="text-link" href={contact.resume} target="_blank" rel="noopener noreferrer">Resume</a>
             </div>
-            <div className="w-full md:w-1/2 h-full">
-                <CarouselComponent />
-            </div>
+          </div>
+          <img className="portrait" src={photo} width="900" height="1200" alt="Joy Yang in a denim jacket, with a lake and desert hills behind." />
         </div>
-    );
-}
+      </section>
 
-export default Home
+      <h2 className="sr-only">Highlighted projects</h2>
+      {highlights.map((project) => (
+        <section key={project.id} className={`highlight ${project.id}`}>
+          <div className="wrap highlight-grid">
+            <img src={project.image} alt={project.imageAlt} />
+            <div>
+              <h3>{project.title}</h3>
+              <p className="meta">{formatDate(project.date)}, {project.tools.join(', ')}</p>
+              <p>{project.summary}</p>
+              <p>{project.role}</p>
+              <div className="actions">
+                {project.link && (
+                  <a className="button" href={project.link.url} target="_blank" rel="noopener noreferrer">
+                    {project.link.label}
+                  </a>
+                )}
+                <Link className="text-link" to={`/${project.discipline}`}>
+                  All {project.discipline === 'games' ? 'games' : 'software projects'}
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+      ))}
+    </>
+  );
+}
