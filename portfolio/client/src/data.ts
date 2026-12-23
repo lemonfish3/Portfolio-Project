@@ -7,7 +7,7 @@ import sleep from './images/sleep-tracker.webp';
 import spotify from './images/spotify.webp';
 import spotifyVideo from './images/spotify.mp4';
 import unipath from './images/unipath.webp';
-import vrGame from './images/vr-game.webp';
+import vrEscapeRoom from './images/vr-escape-room.webp';
 
 export const disciplines = {
   games: 'Game',
@@ -112,13 +112,13 @@ export const projects: Project[] = [
     link: { label: 'View on itch.io', url: 'https://muuum.itch.io/convalescence' },
   },
   {
-    id: 'vr-game',
-    title: 'VR Game',
+    id: 'vr-escape-room',
+    title: 'VR Escape Room',
     discipline: 'games',
     types: ['class'],
     tools: ['Unity'],
-    summary: 'A virtual reality game where you explore an old house and interact with objects using motion controllers.',
-    image: vrGame,
+    summary: 'A virtual reality escape room set in an old house, where you interact with objects using motion controllers.',
+    image: vrEscapeRoom,
     imageAlt: 'Two VR controllers pointing at a dresser in a dark, old room, with the message “Can’t open this...”.',
   },
   {
