@@ -31,7 +31,7 @@ export default function Layout() {
           <ul>
             <li><a href={contact.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
             <li><a href={contact.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
-            <li><a href={contact.resume} target="_blank" rel="noopener noreferrer">Resume</a></li>
+            <li><a href={contact.itch} target="_blank" rel="noopener noreferrer">itch.io</a></li>
           </ul>
         </div>
       </footer>

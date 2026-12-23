@@ -21,7 +21,7 @@ export default function Home() {
             </p>
             <div className="actions">
               <Link className="button" to="/projects">See my projects</Link>
-              <a className="text-link" href={contact.resume} target="_blank" rel="noopener noreferrer">Resume</a>
+              <a className="text-link" href={contact.itch} target="_blank" rel="noopener noreferrer">itch.io</a>
             </div>
           </div>
           <img className="portrait" src={photo} width="900" height="1200" alt="Joy Yang in a denim jacket, with a lake and desert hills behind." />

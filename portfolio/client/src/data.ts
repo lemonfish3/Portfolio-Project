@@ -202,7 +202,7 @@ export const contact = {
   email: 'muqingyang2018@gmail.com',
   linkedin: 'https://www.linkedin.com/in/joy-yang-a73894294/',
   github: 'https://github.com/lemonfish3',
-  resume: 'https://drive.google.com/file/d/1bvOAyi3Fo8fAZb8BteA5iqtHfRbIxN34/view?usp=sharing',
+  itch: 'https://muuum.itch.io/',
 };
 
 export function formatDate(date: string) {
