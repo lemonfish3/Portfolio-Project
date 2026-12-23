@@ -9,8 +9,10 @@ export default function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
-          <Route path="games" element={<Projects discipline="games" />} />
-          <Route path="software" element={<Projects discipline="software" />} />
+          <Route path="projects" element={<Projects />} />
+          {/* Short links to each area */}
+          <Route path="games" element={<Navigate to="/projects?area=games" replace />} />
+          <Route path="software" element={<Navigate to="/projects?area=software" replace />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>

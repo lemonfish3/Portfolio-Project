@@ -19,8 +19,7 @@ export default function Layout() {
       <header className="site-header">
         <Link className="wordmark" to="/" onClick={() => window.scrollTo(0, 0)}>Joy Yang</Link>
         <nav aria-label="Main">
-          <NavLink to="/games">Games</NavLink>
-          <NavLink to="/software">Software</NavLink>
+          <NavLink to="/projects">Projects</NavLink>
           <Link to={{ pathname, search, hash: '#contact' }} onClick={scrollToContact}>Contact</Link>
         </nav>
       </header>

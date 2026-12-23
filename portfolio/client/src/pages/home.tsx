@@ -20,8 +20,7 @@ export default function Home() {
               I enjoy the energy of game jams and hackathons where ideas quickly turn into real projects.
             </p>
             <div className="actions">
-              <Link className="button" to="/games">See my games</Link>
-              <Link className="button" to="/software">See my software</Link>
+              <Link className="button" to="/projects">See my projects</Link>
               <a className="text-link" href={contact.resume} target="_blank" rel="noopener noreferrer">Resume</a>
             </div>
           </div>
@@ -45,7 +44,7 @@ export default function Home() {
                     {project.link.label}
                   </a>
                 )}
-                <Link className="text-link" to={`/${project.discipline}`}>
+                <Link className="text-link" to={`/projects?area=${project.discipline}`}>
                   All {project.discipline === 'games' ? 'games' : 'software projects'}
                 </Link>
               </div>

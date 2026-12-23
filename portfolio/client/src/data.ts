@@ -7,9 +7,14 @@ import sleep from './images/sleep-tracker.webp';
 import spotify from './images/spotify.webp';
 import spotifyVideo from './images/spotify.mp4';
 
-export type Discipline = 'games' | 'software';
+export const disciplines = {
+  games: 'Game',
+  software: 'Software',
+} as const;
 
-/** Filter labels. A filter button appears on a page once a project there uses it. */
+export type Discipline = keyof typeof disciplines;
+
+/** Filter labels. A filter button appears once a project uses it. */
 export const projectTypes = {
   class: 'Class project',
   hackathon: 'Hackathon',
@@ -25,6 +30,8 @@ export interface Project {
   discipline: Discipline;
   /** Leave empty to list the project under "All" only. */
   types: ProjectType[];
+  /** Adds an "In progress" label. */
+  inProgress?: boolean;
   /** YYYY-MM, used for the label and for sorting newest first. */
   date: string;
   tools: string[];
