@@ -7,6 +7,7 @@ import sleep from './images/sleep-tracker.webp';
 import spotify from './images/spotify.webp';
 import spotifyVideo from './images/spotify.mp4';
 import unipath from './images/unipath.webp';
+import vrGame from './images/vr-game.webp';
 
 export const disciplines = {
   games: 'Game',
@@ -37,7 +38,7 @@ export interface Project {
   date?: string;
   tools: string[];
   summary: string;
-  role: string;
+  role?: string;
   /** Without an image, the project's title is shown on a plain tile. */
   image?: string;
   imageAlt?: string;
@@ -109,6 +110,16 @@ export const projects: Project[] = [
     image: convalescence,
     imageAlt: 'Title screen of Convalescence: a pixel-art beach under a bright sky.',
     link: { label: 'View on itch.io', url: 'https://muuum.itch.io/convalescence' },
+  },
+  {
+    id: 'vr-game',
+    title: 'VR Game',
+    discipline: 'games',
+    types: ['class'],
+    tools: ['Unity'],
+    summary: 'A virtual reality game where you explore an old house and interact with objects using motion controllers.',
+    image: vrGame,
+    imageAlt: 'Two VR controllers pointing at a dresser in a dark, old room, with the message “Can’t open this...”.',
   },
   {
     id: 'cloudy',

@@ -66,7 +66,7 @@ export default function Projects() {
               {[disciplines[project.discipline], ...project.types.map((t) => projectTypes[t]), ...(project.date ? [formatDate(project.date)] : [])].join(', ')}
             </p>
             <p>{project.summary}</p>
-            <p>{project.role}</p>
+            {project.role && <p>{project.role}</p>}
             <p>Built with {project.tools.join(', ')}</p>
             {project.link && (
               <a className="button" href={project.link.url} target="_blank" rel="noopener noreferrer">

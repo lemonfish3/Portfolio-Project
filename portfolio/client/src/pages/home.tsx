@@ -37,7 +37,7 @@ export default function Home() {
               <h3>{project.title}</h3>
               <p className="meta">{[...(project.date ? [formatDate(project.date)] : []), ...project.tools].join(', ')}</p>
               <p>{project.summary}</p>
-              <p>{project.role}</p>
+              {project.role && <p>{project.role}</p>}
               <div className="actions">
                 {project.link && (
                   <a className="button" href={project.link.url} target="_blank" rel="noopener noreferrer">
