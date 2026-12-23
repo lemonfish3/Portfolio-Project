@@ -2,7 +2,10 @@ import { useSearchParams } from 'react-router-dom';
 import ProjectMedia from '../components/project-media';
 import { disciplines, formatDate, projects, projectTypes, type Discipline, type ProjectType } from '../data';
 
-const all = [...projects].sort((a, b) => b.date.localeCompare(a.date));
+// In-progress projects first, then newest first.
+const all = [...projects].sort(
+  (a, b) => Number(b.inProgress ?? false) - Number(a.inProgress ?? false) || (b.date ?? '').localeCompare(a.date ?? ''),
+);
 const areas = Object.keys(disciplines) as Discipline[];
 const types = (Object.keys(projectTypes) as ProjectType[]).filter((t) => all.some((p) => p.types.includes(t)));
 
@@ -60,7 +63,7 @@ export default function Projects() {
             </div>
             <h2>{project.title}</h2>
             <p className="meta">
-              {[disciplines[project.discipline], ...project.types.map((t) => projectTypes[t]), formatDate(project.date)].join(', ')}
+              {[disciplines[project.discipline], ...project.types.map((t) => projectTypes[t]), ...(project.date ? [formatDate(project.date)] : [])].join(', ')}
             </p>
             <p>{project.summary}</p>
             <p>{project.role}</p>

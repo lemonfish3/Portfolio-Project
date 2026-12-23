@@ -6,6 +6,7 @@ import convalescence from './images/convalescence.webp';
 import sleep from './images/sleep-tracker.webp';
 import spotify from './images/spotify.webp';
 import spotifyVideo from './images/spotify.mp4';
+import unipath from './images/unipath.webp';
 
 export const disciplines = {
   games: 'Game',
@@ -30,21 +31,45 @@ export interface Project {
   discipline: Discipline;
   /** Leave empty to list the project under "All" only. */
   types: ProjectType[];
-  /** Adds an "In progress" label. */
+  /** Adds an "In progress" label and lists the project first. */
   inProgress?: boolean;
   /** YYYY-MM, used for the label and for sorting newest first. */
-  date: string;
+  date?: string;
   tools: string[];
   summary: string;
   role: string;
-  image: string;
-  imageAlt: string;
+  /** Without an image, the project's title is shown on a plain tile. */
+  image?: string;
+  imageAlt?: string;
   /** Optional short gameplay or demo clip. */
   video?: string;
   link?: { label: string; url: string };
 }
 
 export const projects: Project[] = [
+  {
+    id: 'unipath',
+    title: 'UniPath',
+    discipline: 'software',
+    types: [],
+    inProgress: true,
+    tools: ['React', 'TypeScript', 'Tailwind CSS', 'MySQL', 'Docker'],
+    summary: 'A web app that helps high school students turn college preparation into manageable tasks.',
+    role: 'I work in a team of three. I contributed to the onboarding questionnaires and daily task interfaces, and helped define the scope of the first version.',
+    image: unipath,
+    imageAlt: 'The UniPath home page, with an invitation to take a five-minute quiz beside a winding roadmap.',
+    link: { label: 'Visit UniPath', url: 'https://collegepath.me/' },
+  },
+  {
+    id: 'mugic',
+    title: 'MUGIC Cooking Game',
+    discipline: 'games',
+    types: [],
+    inProgress: true,
+    tools: ['Godot', 'GDScript', 'MUGIC motion controller'],
+    summary: 'A cooperative cooking game controlled with wearable motion sensors.',
+    role: 'I designed the system architecture and built a prototype scene to test how pitch, yaw and other motion inputs can map to gameplay controls.',
+  },
   {
     id: 'the-brew-beneath',
     title: 'The Brew Beneath',

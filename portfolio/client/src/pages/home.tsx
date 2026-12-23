@@ -35,7 +35,7 @@ export default function Home() {
             <img src={project.image} alt={project.imageAlt} />
             <div>
               <h3>{project.title}</h3>
-              <p className="meta">{formatDate(project.date)}, {project.tools.join(', ')}</p>
+              <p className="meta">{[...(project.date ? [formatDate(project.date)] : []), ...project.tools].join(', ')}</p>
               <p>{project.summary}</p>
               <p>{project.role}</p>
               <div className="actions">

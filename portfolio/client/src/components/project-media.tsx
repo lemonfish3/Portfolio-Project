@@ -6,6 +6,7 @@ export default function ProjectMedia({ project }: { project: Project }) {
   const video = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
 
+  if (!project.image) return <p className="tile" aria-hidden="true">{project.title}</p>;
   if (!project.video) return <img src={project.image} alt={project.imageAlt} loading="lazy" />;
 
   const toggle = () => {

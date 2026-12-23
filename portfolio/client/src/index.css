@@ -119,7 +119,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.05; t
 .media img, .media video { width: 100%; height: 100%; object-fit: cover; }
 .media.convalescence img { image-rendering: pixelated; }
 .media.spotify-data-visualization video { object-position: left; }
-.badge { position: absolute; left: 12px; top: 12px; padding: 4px 12px; background: var(--sand); font-weight: 600; }
+.project-list .tile { display: grid; place-items: center; height: 100%; max-width: none; margin: 0; padding: 24px; background: var(--copper); color: #fff; font: 700 clamp(30px, 4vw, 48px)/1.05 var(--display); text-align: center; }
+.badge { position: absolute; right: 12px; top: 12px; padding: 4px 12px; background: var(--sand); font-weight: 600; }
 .play { position: absolute; left: 12px; bottom: 12px; min-height: 44px; padding-inline: 16px; background: #fff; color: var(--ink); font-weight: 600; cursor: pointer; }
 .play:hover { background: var(--sand); }
 
