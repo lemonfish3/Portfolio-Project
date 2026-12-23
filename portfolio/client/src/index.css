@@ -90,6 +90,15 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.05; t
 .highlight.cloudy .highlight-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
 .highlight.cloudy img { order: 1; }
 
+/* Experience */
+.experience { padding-block: clamp(48px, 7vw, 104px); }
+.experience h2 { font-size: clamp(34px, 4vw, 52px); }
+.experience ul { margin-top: clamp(28px, 4vw, 48px); display: grid; gap: clamp(32px, 4vw, 48px); }
+.experience li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 12px clamp(28px, 5vw, 72px); }
+.experience h3 { font-size: 26px; }
+.experience .meta { margin-top: 8px; color: var(--copper); }
+.experience .tools { margin-top: 10px; font-weight: 600; }
+
 /* Projects page */
 .projects-top { padding-block: clamp(36px, 5vw, 72px) 28px; background: var(--sand); }
 .projects-top h1 { font-size: clamp(40px, 6vw, 72px); }
@@ -123,7 +132,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.05; t
 .contact a:hover { color: var(--sand); }
 
 @media (max-width: 800px) {
-  .hero-grid, .highlight-grid, .highlight.cloudy .highlight-grid, .project-list { grid-template-columns: minmax(0, 1fr); }
+  .hero-grid, .highlight-grid, .highlight.cloudy .highlight-grid, .project-list, .experience li { grid-template-columns: minmax(0, 1fr); }
   .hero-grid { min-height: 0; padding-block: 28px 40px; }
   .portrait { justify-self: center; max-width: 300px; }
   .highlight.cloudy img { order: 0; }

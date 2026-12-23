@@ -30,4 +30,4 @@
 
 ## Adding a project
 
-Add an entry to `portfolio/client/src/data.ts`. `discipline` (`games` or `software`) and `types` (`class`, `hackathon`, `jam`, `personal`) set which filters show it. Add `inProgress: true` to label unfinished work. Change `highlightIds` in the same file to choose the projects on the landing page.
+Add an entry to `portfolio/client/src/data.ts`. `discipline` (`games` or `software`) and `types` (`class`, `hackathon`, `jam`, `personal`) set which filters show it. Add `inProgress: true` to label unfinished work. Change `highlightIds` in the same file to choose the projects on the landing page, and `experience` to update the work history.

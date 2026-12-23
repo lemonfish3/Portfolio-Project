@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import Landscape from '../components/landscape';
-import { contact, formatDate, highlightIds, projects } from '../data';
+import { contact, experience, formatDate, highlightIds, projects } from '../data';
 import photo from '../images/joy.webp';
 
 const highlights = highlightIds.flatMap((id) => projects.filter((p) => p.id === id));
@@ -52,6 +52,27 @@ export default function Home() {
           </div>
         </section>
       ))}
+
+      <section className="experience">
+        <div className="wrap">
+          <h2>Experience</h2>
+          <ul>
+            {experience.map((job) => (
+              <li key={job.organization}>
+                <div>
+                  <h3>{job.title}</h3>
+                  <p className="meta">{job.organization}</p>
+                  <p>{job.dates}</p>
+                </div>
+                <div>
+                  <p>{job.summary}</p>
+                  <p className="tools">{job.tools.join(', ')}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
     </>
   );
 }

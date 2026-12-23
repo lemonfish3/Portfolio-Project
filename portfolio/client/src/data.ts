@@ -128,6 +128,39 @@ export const projects: Project[] = [
 /** The projects shown on the landing page, in order. */
 export const highlightIds = ['the-brew-beneath', 'cloudy'];
 
+export interface Job {
+  title: string;
+  organization: string;
+  dates: string;
+  summary: string;
+  tools: string[];
+}
+
+/** Work experience on the landing page, newest first. */
+export const experience: Job[] = [
+  {
+    title: 'Research Assistant',
+    organization: 'HEAT Lab',
+    dates: 'Jun 2026 to Sep 2026',
+    summary: 'I developed web features for a bilingual language assessment platform used by researchers. I added a Chinese story assessment module, improved audio recording with pause controls and multiple recordings, and built a backend handler that uploads assessment assets to AWS S3.',
+    tools: ['React', 'Flask', 'AWS S3'],
+  },
+  {
+    title: 'Web Developer Intern',
+    organization: 'Yonristic Global Tech',
+    dates: 'Feb 2026 to Jun 2026',
+    summary: 'I designed and customized a production e-commerce website, fixed functionality and responsive design issues, and shipped tested updates.',
+    tools: ['Shopify Liquid', 'HTML', 'CSS', 'JavaScript'],
+  },
+  {
+    title: 'Learning Assistant, ICS 33',
+    organization: 'UC Irvine',
+    dates: 'Mar 2026 to Jun 2026',
+    summary: 'I helped students in an intermediate programming course debug Python programs and identify syntax, logic and design errors.',
+    tools: ['Python'],
+  },
+];
+
 export const contact = {
   email: 'muqingyang2018@gmail.com',
   linkedin: 'https://www.linkedin.com/in/joy-yang-a73894294/',
