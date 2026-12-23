@@ -6,6 +6,7 @@ import { disciplines, formatDate, projects, projectTypes, type Discipline, type 
 const all = [...projects].sort(
   (a, b) => Number(b.inProgress ?? false) - Number(a.inProgress ?? false) || (b.date ?? '').localeCompare(a.date ?? ''),
 );
+const areaLabels: Record<Discipline, string> = { games: 'Games', software: 'Software' };
 const areas = Object.keys(disciplines) as Discipline[];
 const types = (Object.keys(projectTypes) as ProjectType[]).filter((t) => all.some((p) => p.types.includes(t)));
 
@@ -36,7 +37,7 @@ export default function Projects() {
             <div className="filters" role="group" aria-label="Filter by area">
               {[undefined, ...areas].map((a) => (
                 <button key={a ?? 'all'} type="button" aria-pressed={area === a} onClick={() => show(a, type)}>
-                  {a ? disciplines[a] : 'All'} <span>{inArea(a).length}</span>
+                  {a ? areaLabels[a] : 'All'} <span>{inArea(a).length}</span>
                 </button>
               ))}
             </div>
@@ -63,7 +64,7 @@ export default function Projects() {
             </div>
             <h2>{project.title}</h2>
             <p className="meta">
-              {[disciplines[project.discipline], ...project.types.map((t) => projectTypes[t]), ...(project.date ? [formatDate(project.date)] : [])].join(', ')}
+              {[disciplines[project.discipline], ...project.types.map((t) => projectTypes[t]), ...(project.date ? [formatDate(project.date)] : [])].join(' · ')}
             </p>
             <p>{project.summary}</p>
             {project.role && <p>{project.role}</p>}

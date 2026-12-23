@@ -16,8 +16,8 @@ export default function Home() {
             <h1>Hi, I’m Joy Yang. I make games and software.</h1>
             <p>
               I’m a fourth-year Game Design and Software Engineering student at the University of
-              California, Irvine. I love building interactive and meaningful digital experiences, and
-              I enjoy the energy of game jams and hackathons where ideas quickly turn into real projects.
+              California, Irvine. I love building interactive, meaningful digital experiences, and I
+              enjoy the energy of game jams and hackathons, where ideas quickly turn into real projects.
             </p>
             <div className="actions">
               <Link className="button" to="/projects">See my projects</Link>
@@ -35,7 +35,7 @@ export default function Home() {
             <img src={project.image} alt={project.imageAlt} />
             <div>
               <h3>{project.title}</h3>
-              <p className="meta">{[...(project.date ? [formatDate(project.date)] : []), ...project.tools].join(', ')}</p>
+              <p className="meta">{[...(project.date ? [formatDate(project.date)] : []), project.tools.join(', ')].join(' · ')}</p>
               <p>{project.summary}</p>
               {project.role && <p>{project.role}</p>}
               <div className="actions">
