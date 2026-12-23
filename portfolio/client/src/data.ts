@@ -118,6 +118,7 @@ export const projects: Project[] = [
     types: ['class'],
     tools: ['Unity'],
     summary: 'A virtual reality escape room set in an old house, where you interact with objects using motion controllers.',
+    role: 'I was the lead designer and developer.',
     image: vrEscapeRoom,
     imageAlt: 'Two VR controllers pointing at a dresser in a dark, old room, with the message “Can’t open this...”.',
   },
